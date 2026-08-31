@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Catalog App Home</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f6f9; text-align: center; padding: 50px; }
+        .card { background: white; max-width: 500px; margin: 0 auto; padding: 40px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        h1 { color: #2c3e50; margin-bottom: 30px; }
+        .btn { display: block; width: 80%; max-width: 250px; margin: 15px auto; padding: 12px; font-size: 16px; font-weight: bold; text-decoration: none; border-radius: 8px; transition: transform 0.2s; }
+        .btn:hover { transform: translateY(-2px); }
+        .btn-user { background-color: #3498db; color: white; }
+        .btn-admin { background-color: #e67e22; color: white; }
+    </style>
+</head>
+<body>
+<div class="card">
+    <h1>Welcome to Product Inventory Hub</h1>
+    <p>Please select your view portal below</p>
+    <hr style="border: 0; border-top: 1px solid #eee; margin: 1px 0;"/>
+    <a th:href="@{/ui/product/all}" class="btn btn-user">Check Our Products</a>
+    <a th:href="@{/ui/product/admin}" class="btn btn-admin">Admin Portal</a>
+</div>
+</body>
+</html>

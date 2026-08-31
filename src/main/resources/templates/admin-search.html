@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Search Utility</title>
+    <style>
+        body { font-family: sans-serif; background: #f4f6f9; padding: 40px; }
+        .search-box { max-width: 500px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+        .input-group { display: flex; gap: 10px; margin-top: 15px; margin-bottom: 25px; }
+        input[type="number"] { flex-grow: 1; padding: 10px; border: 1px solid #ccc; border-radius: 4px; }
+        button { background: #34495e; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; font-weight: bold; }
+        .result-card { background: #f8f9fa; border-left: 4px solid #e67e22; padding: 15px; border-radius: 4px; }
+    </style>
+</head>
+<body>
+<div class="search-box">
+    <a th:href="@{/ui/product/admin}" style="text-decoration: none; color: #555;">← Back to Dashboard</a>
+    <h2 style="margin-top: 15px;">Search Product Inventory DB</h2>
+
+    <form th:action="@{/ui/product/admin/search}" method="get" class="input-group">
+        <input type="number" name="id" placeholder="Enter target Product ID..." required />
+        <button type="submit">Search</button>
+    </form>
+
+    <div th:if="${errorMessage}" style="background: #fde8e8; border: 1px solid #e74c3c; color: #e74c3c; padding: 15px; border-radius: 4px; margin-bottom: 15px;" th:text="${errorMessage}"></div>
+
+    <div th:if="${foundProduct}" class="result-card">
+        <h3 style="margin-top: 0; color: #e67e22;">Record Matches Found:</h3>
+        <p><strong>Database Key Entity ID:</strong> <span th:text="${foundProduct.id}"></span></p>
+        <p><strong>Item Name String:</strong> <span th:text="${foundProduct.name}"></span></p>
+        <p><strong>Value Rate (USD):</strong> <span th:text="'$' + ${foundProduct.price}"></span></p>
+        <p><strong>Stored Details:</strong> <span th:text="${foundProduct.description}"></span></p>
+        <p><strong>Active Status Indication:</strong> <span th:text="${foundProduct.active}"></span></p>
+    </div>
+</div>
+</body>
+</html>

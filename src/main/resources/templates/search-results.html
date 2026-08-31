@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Search Product</title>
+</head>
+<body>
+<h2>Search a Product by ID</h2>
+
+<div th:if="${errorMessage}" style="background: #fde8e8; border: 1px solid #e74c3c; color: #e74c3c; padding: 15px; border-radius: 4px; margin-bottom: 15px;" th:text="${errorMessage}"></div>
+
+<form th:action="@{/ui/product/search}" method="get">
+    <input type="number" name="id" placeholder="Enter Product ID" required />
+    <button type="submit">Search</button>
+</form>
+
+<hr/>
+
+<div th:if="${foundProduct}">
+    <h3>Product Details:</h3>
+    <p><strong>ID:</strong> <span th:text="${foundProduct.id}"></span></p>
+    <p><strong>Name:</strong> <span th:text="${foundProduct.name}"></span></p>
+    <p><strong>Price:</strong> <span th:text="${foundProduct.price}"></span></p>
+    <p><strong>Description:</strong> <span th:text="${foundProduct.description}"></span></p>
+    <p><strong>Active:</strong> <span th:text="${foundProduct.active}"></span></p>
+</div>
+
+<a href="/ui/product/search">Clear Search</a>
+</body>
+</html>
